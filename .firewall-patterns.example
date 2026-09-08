@@ -1,0 +1,5 @@
+# One case-insensitive substring per line. Real patterns live in the
+# git-ignored file .firewall-patterns (locally) or the FIREWALL_PATTERNS
+# repository secret (CI). This example file ships with placeholders only.
+internal-codename-1
+internal-checksum-1

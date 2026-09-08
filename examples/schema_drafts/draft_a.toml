@@ -1,0 +1,11 @@
+[input]
+elf_path = "decomp/build/target.elf"
+[output]
+source_dir = "generated/src"
+header_dir = "generated/include"
+[runtime]
+entry_symbol = "boot"
+rdram_size = 0x800000
+[overlays]
+[stubs]
+[patches]

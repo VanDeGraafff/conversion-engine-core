@@ -1,0 +1,7 @@
+# Dogfood: the public repo must pass its own plan-vs-reality audit.
+# Run: python3 tools/audit_repo_state.py . --config selfcheck/audit.self.toml
+min_commits = 1
+required_files = ["README.md", "LICENSE", "CHANGELOG.md", ".gitignore"]
+required_dirs  = ["tools", "examples", "tests", "scripts", "selfcheck"]
+gitignore_patterns = ["__pycache__/"]
+allowed_untracked = []

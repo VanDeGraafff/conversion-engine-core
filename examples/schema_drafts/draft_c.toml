@@ -1,0 +1,17 @@
+[input]
+elf_path = "decomp/build/target.elf"
+binary_path = "input/target.z64"
+[output]
+directory = "generated"
+single_file = false
+[functions]
+[[functions.stub]]
+name = "osViSwapBuffer"
+[[functions.skip]]
+name = "__osPiRawStartDma"
+[[overlays.section]]
+index = 12
+start_address = 0x802B0000
+[[patches.instruction]]
+address = 0x80012344
+value = 0x00000000

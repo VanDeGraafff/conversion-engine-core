@@ -1,0 +1,16 @@
+# The public tooling's own smoke workflow as enforceable gates.
+# python3 tools/gate_runner.py selfcheck/workflow.self.toml --cwd . --status
+[[phase]]
+id = "build"
+name = "Repository present"
+[[phase.exit]]
+kind = "file_exists"
+path = "README.md"
+[[phase.exit]]
+kind = "file_exists"
+path = "LICENSE"
+[[phase.exit]]
+kind = "command"
+run  = "python3 tests/run_suite.py --quiet"
+desc = "fixture suite passes"
+timeout = 300

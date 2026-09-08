@@ -1,0 +1,36 @@
+# gate_runner.py workflow — phases in order, each with entry conditions and exit gates
+
+[[phase]]
+id = "P0"
+name = "Environment Setup"
+[[phase.exit]]
+kind = "file_exists"
+path = "_context/PROJECT.md"
+[[phase.exit]]
+kind = "file_exists"
+path = ".gitignore"
+[[phase.exit]]
+kind = "command"
+run  = "git rev-parse HEAD"
+desc = "at least one commit exists"
+
+[[phase]]
+id = "P1"
+name = "Decompilation / ELF"
+[[phase.entry]]
+kind = "command"
+run  = "git rev-parse HEAD"
+desc = "P0 committed"
+[[phase.exit]]
+kind = "file_exists"
+path = "decomp/build/target.elf"
+
+[[phase]]
+id = "P2"
+name = "Static Recompilation"
+[[phase.entry]]
+kind = "file_exists"
+path = "decomp/build/target.elf"
+[[phase.exit]]
+kind = "dir_exists"
+path = "generated/src"

@@ -1,0 +1,14 @@
+[input]
+elf = "decomp/build/target.elf"
+[output]
+dir = "generated"
+single_file = false
+[recompile]
+skip  = ["__osPiRawStartDma"]
+stubs = ["osViSwapBuffer"]
+[[patches.instr]]
+addr = 0x80012344
+op   = "nop"
+[[patches.func]]
+name   = "osInitialize"
+source = "patches/osInitialize.c"

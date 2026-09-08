@@ -1,0 +1,6 @@
+# audit_repo_state.py config — what the planning documents claim must exist
+min_commits = 1
+required_files = ["_context/PROJECT.md", "_context/CURRENT_PHASE.md", "_context/DECISIONS.md", ".gitignore"]
+required_dirs  = ["tools", "runtime", "docs", "patches"]
+gitignore_patterns = ["input/", "generated/", "build/", "*.bin"]
+allowed_untracked = []
