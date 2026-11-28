@@ -27,9 +27,8 @@ import argparse
 import json
 import subprocess
 import sys
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 DEFAULT_CONFIG = {
     "min_commits": 1,

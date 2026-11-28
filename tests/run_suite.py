@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run_suite.py — the repeatable fixture suite (8 cases).
+"""run_suite.py — the repeatable fixture suite (10 cases).
 
 Rebuilds, in a temp directory, a synthetic repository reproducing the five
 defect classes found in the reference-case audit; runs all four tools against
@@ -117,6 +117,15 @@ def main() -> int:
 
         rc, _ = run_tool("verify_source_integrity.py", str(art), "--expected", "0" * 40)
         case("integrity: wrong expectation -> mismatch exit 2", rc, 2)
+
+        rc, out = run_tool("verify_source_integrity.py", str(art), "--expected", "not-a-hash")
+        case("integrity: invalid explicit digest -> exit 5", rc, 5,
+             "INVALID-EXPECTATION" in out)
+
+        rc, out = run_tool("verify_source_integrity.py", str(art),
+                           "--algo", "sha256", "--expected", good)
+        case("integrity: digest algorithm mismatch -> exit 5", rc, 5,
+             "INVALID-EXPECTATION" in out)
 
     finally:
         def _onerr(func, path, _exc):
