@@ -32,9 +32,8 @@ import argparse
 import shlex
 import subprocess
 import sys
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 
 def evaluate(check: dict, cwd: Path) -> tuple[bool, str]:
