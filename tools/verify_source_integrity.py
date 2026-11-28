@@ -18,6 +18,7 @@ Exit codes:
   3  expectations conflict with each other (documents disagree) — resolve the
      documents before trusting any build that depends on this artifact
   4  no expectation supplied at all
+  5  invalid explicit digest (wrong length or non-hex characters)
 
 The artifact is only read to compute a digest. It is never copied, moved,
 uploaded, or written anywhere.
@@ -67,6 +68,15 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     report: dict = {"artifact": str(args.artifact), "algo": args.algo}
+
+    # A malformed explicit expectation must not silently become a mismatch or
+    # a conflicting "claimed hash". Preserve the existing exit codes 0..4 and
+    # reserve exit 5 for invalid operator input.
+    expected_format = re.compile(rf"[0-9a-fA-F]{{{DIGEST_LEN[args.algo]}}}")
+    if any(expected_format.fullmatch(value) is None for value in args.expected):
+        report["verdict"] = "invalid-expectation"
+        report["detail"] = "explicit digest must be hexadecimal and match the selected algorithm"
+        return _emit(report, args.json, 5)
 
     claims: dict[str, list[str]] = {}
     for e in args.expected:
